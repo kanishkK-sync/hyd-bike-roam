@@ -1,0 +1,28 @@
+{
+  "name": "hyd-bike-roam",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "^20.19.0 || >=22.12.0" },
+  "scripts": {
+    "build:chunks": "node scripts/build-hyd-chunks.mjs",
+    "postbuild:chunks": "npm run build:routes -- --force && npm run build:flyovers -- --force",
+    "build:routes": "node scripts/build-hyd-routes.mjs",
+    "build:flyovers": "node scripts/build-hyd-flyovers.mjs",
+    "predev": "npm run build:routes && npm run build:flyovers",
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "build": "npm run build:routes && npm run build:flyovers && tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.181.2"
+  },
+  "devDependencies": {
+    "@types/three": "^0.181.0",
+    "osm-pbf-parser": "^2.3.0",
+    "polygon-clipping": "^0.15.7",
+    "typescript": "^5.9.3",
+    "vite": "^8.0.0"
+  }
+}

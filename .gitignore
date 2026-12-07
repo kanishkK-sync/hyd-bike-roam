@@ -1,0 +1,5 @@
+node_modules/
+dist/
+data-raw/*.osm.pbf
+public/chunks/**
+!public/chunks/.gitkeep
